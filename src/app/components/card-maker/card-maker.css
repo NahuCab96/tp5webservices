@@ -1,0 +1,22 @@
+.custom-brand-card {
+  cursor: pointer;
+  border-radius: 15px;
+  background-color: #212529 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-brand-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(255, 193, 7, 0.2) !important;
+  border-color: #ffc107 !important;
+}
+
+.modal-content {
+  background-color: #1a1d21 !important;
+  border-radius: 20px;
+}
+
+.list-group-item {
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}

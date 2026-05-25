@@ -1,0 +1,62 @@
+<div class="container mt-5 pb-5">
+  <div class="text-center mb-5">
+    <h2 class="text-white fw-bold text-uppercase tracking-wide">Marcas de Carros de Lujo</h2>
+    <p class="text-muted">Selecciona una firma automotriz para auditar sus modelos vigentes</p>
+    <div class="border-bottom border-secondary w-25 mx-auto mt-3"></div>
+  </div>
+
+  @if (cargando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-warning" role="status">
+        <span class="visually-hidden">Buscando catálogos...</span>
+      </div>
+    </div>
+  } @else {
+    <div class="row row-cols-2 row-cols-md-4 g-4 justify-content-center">
+      @for (marca of listaMarcas; track marca.name) {
+        <div class="col">
+            <div class="card h-100 bg-dark border-secondary text-center custom-brand-card shadow-sm py-4" 
+                (click)="verModelos(marca)"
+                data-bs-toggle="modal" 
+                data-bs-target="#modelosModal">
+            <div class="card-body d-flex flex-column justify-content-center align-items-center text-white">
+              <i class="bi bi-car-front fs-2 mb-3 text-warning"></i>
+              <h5 class="card-title fw-bold m-0 text-uppercase">{{ marca.name }}</h5>
+              <span class="badge bg-secondary mt-2 small">Ver Modelos</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="modal fade" id="#modelosModal" id="modelosModal" tabindex="-1" aria-labelledby="modelosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fw-bold text-warning text-uppercase" id="modelosModalLabel">
+            Modelos de {{ marcaSeleccionada?.name }}
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          @if (marcaSeleccionada?.models && marcaSeleccionada?.models.length > 0) {
+            <ul class="list-group list-group-flush bg-transparent">
+              @for (modelo of marcaSeleccionada.models; track modelo) {
+                <li class="list-group-item bg-transparent text-white border-secondary d-flex align-items-center">
+                  <i class="bi bi-arrow-right-short text-warning me-2 fs-5"></i>
+                  {{ modelo }}
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="text-muted text-center m-0">No se encontraron modelos registrados para esta marca en la API.</p>
+          }
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary text-white px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

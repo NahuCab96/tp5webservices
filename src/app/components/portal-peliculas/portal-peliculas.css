@@ -1,0 +1,119 @@
+/* --- Contenedor Principal (Modo Oscuro) --- */
+.main-container {
+  background-color: #1a1d21; /* Fondo oscuro similar a la referencia */
+  min-height: 100vh;
+  color: white;
+}
+
+/* --- Títulos y Encabezado --- */
+.header-section {
+  border-color: #343a40 !important;
+}
+
+.title-text {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.explore-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.explore-link:hover {
+  color: #fff !important;
+}
+
+/* --- Estilo de la Tarjeta (Card) --- */
+.custom-movie-card {
+  background-color: #212529; /* Un tono más claro que el fondo para las tarjetas */
+  border: none;
+  border-radius: 18px; /* Bordes redondeados pronunciados como en la imagen */
+  overflow: hidden; /* Asegura que la imagen siga el redondeado */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-movie-card:hover {
+  transform: translateY(-5px); /* Efecto sutil de levitación al pasar el mouse */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.shadow-custom {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Imagen redondeada arriba */
+.rounded-custom-top {
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+/* --- Texto dentro de la Tarjeta --- */
+.card-movie-title {
+  letter-spacing: -0.2px;
+}
+
+.text-description {
+  color: #adb5bd; /* Texto gris para la descripción */
+  line-height: 1.5;
+}
+
+.text-description-label {
+  color: #fff;
+}
+
+/* --- Sección de Géneros y Etiquetas (Badges) --- */
+.genre-label {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+/* Base para los badges de género */
+.genre-badge {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white; /* Texto blanco para todos los badges */
+}
+
+/* --- Colores de los Géneros Basados en la Referencia --- */
+
+/* Ciencia Ficción (Azul/Cian) */
+[class*="Ciencia Ficción"], 
+[class*="sci-fi"],
+[class*="fantasy"] {
+  background-color: #17a2b8; /* Bootstrap Info */
+}
+
+/* Aventura (Amarillo/Naranja) */
+[class*="Aventura"],
+[class*="adventure"] {
+  background-color: #ffc107; /* Bootstrap Warning */
+  color: #212529; /* Texto oscuro para contraste */
+}
+
+/* Drama (Rojo/Rosa) */
+[class*="Drama"],
+[class*="drama"] {
+  background-color: #dc3545; /* Bootstrap Danger */
+}
+
+/* Acción (Naranja Oscuro) */
+[class*="Acción"],
+[class*="action"] {
+  background-color: #fd7e14; /* Bootstrap Orange */
+}
+
+/* Crimen/Triller (Negro/Gris Oscuro) */
+[class*="Crimen"],
+[class*="crime"],
+[class*="thriller"],
+[class*="mystery"] {
+  background-color: #343a40; /* Bootstrap Dark */
+}
+
+/* Comedia/Comedia Negra (Naranja más suave) */
+[class*="Comedia"],
+[class*="comedy"] {
+  background-color: #e46014;
+}
