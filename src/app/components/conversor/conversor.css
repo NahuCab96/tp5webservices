@@ -1,0 +1,34 @@
+.conversor-card {
+  background-color: #212529 !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.bg-dark-custom {
+  background-color: #1a1d21;
+}
+
+.input-custom:focus {
+  background-color: #2b3035 !important;
+  color: #fff !important;
+  border-color: #ffc107 !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
+}
+
+.btn-convertir {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-convertir:hover {
+  background-color: #ffca2c !important;
+  transform: translateY(-1px);
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}

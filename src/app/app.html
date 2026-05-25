@@ -1,5 +1,37 @@
-<app-portal-peliculas></app-portal-peliculas>
+<app-navbar (onSeleccionarSeccion)="cambiarSeccion($event)"></app-navbar>
 
-<app-card-maker></app-card-maker>
+<div class="container main-content mt-5 pt-5">
+  
+  @if (seccionActiva === 'peliculas') {
+    <div class="animate-fade-in">
+      <app-portal-peliculas></app-portal-peliculas>
+    </div>
+  }
+
+  @if (seccionActiva === 'autos') {
+    <div class="animate-fade-in">
+      <app-card-maker></app-card-maker>
+    </div>
+  }
+
+  @if (seccionActiva === 'conversor') {
+    <div class="animate-fade-in">
+      <app-conversor></app-conversor>
+    </div>
+  }
+
+  @if (seccionActiva === 'voz') {
+  <div class="animate-fade-in">
+    <app-texto-voz></app-texto-voz>
+  </div>
+}
+
+@if (seccionActiva === 'clima') {
+  <div class="animate-fade-in">
+    <app-clima></app-clima>
+  </div>
+}
+
+</div>
 
 <router-outlet></router-outlet>

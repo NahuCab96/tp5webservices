@@ -1,0 +1,9 @@
+/* Deslizamiento suave de pantalla */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Evita que el menú fijo tape los títulos de los componentes al bajar */
+.main-content {
+  padding-top: 80px; 
+}

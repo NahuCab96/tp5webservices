@@ -1,0 +1,82 @@
+<div class="card bg-dark text-white border-secondary shadow mb-4">
+  <div class="card-header border-secondary bg-dark d-flex align-items-center">
+    <i class="bi bi-cloud-sun-fill text-info me-2 fs-4"></i>
+    <h4 class="m-0 text-info">Punto E - Consulta del Clima y Punto Cardinal</h4>
+  </div>
+
+  <div class="card-body">
+    <div class="input-group mb-4">
+      <input type="text" 
+             class="form-control bg-secondary text-white border-dark" 
+             [(ngModel)]="ciudadBuscada" 
+             placeholder="Escribí una ciudad... (ej: Jujuy, Madrid)"
+             (keyup.enter)="buscarClima()">
+      <button class="btn btn-info fw-bold text-dark" type="button" (click)="buscarClima()" [disabled]="cargando">
+        <i class="bi bi-search me-1"></i> Buscar
+      </button>
+    </div>
+
+    @if (cargando) {
+      <div class="text-center my-4">
+        <div class="spinner-border text-info" role="status"></div>
+        <p class="text-secondary mt-2">Consultando satélites meteorológicos...</p>
+      </div>
+    }
+
+    @if (errorMensaje) {
+      <div class="alert alert-danger bg-danger text-white border-0 animate-fade-in" role="alert">
+        <i class="bi bi-exclamation-circle-fill me-2"></i> {{ errorMensaje }}
+      </div>
+    }
+
+    @if (datosClima && !cargando) {
+      <div class="p-4 rounded border border-secondary bg-black text-center animate-fade-in">
+        <h2 class="fw-bold text-warning mb-1">{{ datosClima.location.name }}</h2>
+        <h6 class="text-secondary mb-3">{{ datosClima.location.region }}, {{ datosClima.location.country }}</h6>
+
+        <div class="d-flex justify-content-center align-items-center my-3">
+          <img [src]="'https:' + datosClima.current.condition.icon" alt="clima-icon" class="img-fluid" style="width: 84px; height: 84px;">
+          <h1 class="display-3 fw-bold m-0 ms-2">{{ datosClima.current.temp_c }}°C</h1>
+        </div>
+
+        <h5 class="text-capitalize text-info fw-semibold mb-4">{{ datosClima.current.condition.text }}</h5>
+
+        <hr class="border-secondary">
+
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-md-3">
+            <div class="p-2 border border-secondary rounded bg-dark">
+              <i class="bi bi-droplet-fill text-primary fs-4"></i>
+              <div class="small text-secondary mt-1">Humedad</div>
+              <div class="fw-bold">{{ datosClima.current.humidity }}%</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="p-2 border border-secondary rounded bg-dark">
+              <i class="bi bi-wind text-info fs-4"></i>
+              <div class="small text-secondary mt-1">Vel. Viento</div>
+              <div class="fw-bold">{{ datosClima.current.wind_kph }} km/h</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="p-2 border border-secondary rounded bg-dark">
+              <i class="bi bi-compass text-danger fs-4"></i>
+              <div class="small text-secondary mt-1">Pto. Cardinal</div>
+              <div class="fw-bold text-success">{{ datosClima.current.wind_dir }}</div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="p-2 border border-secondary rounded bg-dark">
+              <i class="bi bi-thermometer-half text-warning fs-4"></i>
+              <div class="small text-secondary mt-1">Sensación</div>
+              <div class="fw-bold">{{ datosClima.current.feelslike_c }}°C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

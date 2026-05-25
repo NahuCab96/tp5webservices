@@ -1,0 +1,66 @@
+<div class="container mt-5 pb-5">
+  <div class="row justify-content-center">
+    <div class="col-10 col-sm-8 col-md-5">
+      
+      <div class="card conversor-card shadow-lg border-secondary text-white">
+        <div class="card-header text-center py-3 bg-dark-custom border-secondary">
+          <h4 class="m-0 fw-bold text-uppercase tracking-wider text-warning">
+            <i class="bi bi-currency-exchange me-2"></i>Conversor De Divisas
+          </h4>
+        </div>
+        
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted uppercase">Cantidad</label>
+            <input type="number" 
+                   class="form-control bg-dark text-white border-secondary input-custom py-2" 
+                   [(ngModel)]="cantidad" 
+                   placeholder="Ingresa el monto">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted uppercase">De</label>
+            <select class="form-select bg-dark text-white border-secondary input-custom py-2" 
+                    [(ngModel)]="monedaOrigen">
+              @for (moneda of listaMonedas; track moneda.code) {
+                <option [value]="moneda.code">{{ moneda.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-muted uppercase">A</label>
+            <select class="form-select bg-dark text-white border-secondary input-custom py-2" 
+                    [(ngModel)]="monedaDestino">
+              @for (moneda of listaMonedas; track moneda.code) {
+                <option [value]="moneda.code">{{ moneda.name }}</option>
+              }
+            </select>
+          </div>
+
+          @if (resultado !== null) {
+            <div class="alert bg-dark border-warning text-center my-3 py-3 fade-in shadow-sm">
+              <span class="text-muted d-block small">{{ cantidad }} {{ monedaOrigen }} equivale a:</span>
+              <span class="fs-3 fw-bold text-warning">{{ resultado | number:'1.2-2' }}</span>
+              <span class="fw-bold text-warning ms-1">{{ monedaDestino }}</span>
+            </div>
+          }
+
+          <button type="button" 
+                  class="btn btn-warning w-100 fw-bold py-2 text-dark mt-2 btn-convertir"
+                  [disabled]="cargando"
+                  (click)="ejecutarConversion()">
+            @if (cargando) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Calculando...
+            } @else {
+              Convertir <i class="bi bi-arrow-right-short fs-5 ms-1"></i>
+            }
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

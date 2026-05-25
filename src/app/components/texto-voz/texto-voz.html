@@ -1,0 +1,57 @@
+<div class="card bg-dark text-white border-secondary shadow mb-4">
+  <div class="card-header border-secondary bg-dark d-flex align-items-center">
+    <i class="bi bi-megaphone-fill text-warning me-2 fs-4"></i>
+    <h4 class="m-0 text-warning">Punto D - Conversor de Texto a Voz (OpenAI)</h4>
+  </div>
+  
+  <div class="card-body">
+    <p class="text-secondary small">Escribí cualquier frase, seleccioná un perfil de voz y reproducí el audio retornado en tiempo real.</p>
+
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label fw-bold">Texto a convertir:</label>
+        <textarea class="form-control bg-secondary text-white border-dark" 
+                  rows="3" 
+                  [(ngModel)]="textoUsuario" 
+                  placeholder="Escribí lo que querés escuchar..."></textarea>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Tipo de voz:</label>
+        <select class="form-select bg-secondary text-white border-dark" [(ngModel)]="vozSeleccionada">
+          <option value="alloy">Alloy (Neutro versátil)</option>
+          <option value="echo">Echo (Masculino maduro)</option>
+          <option value="fable">Fable (Narrador británico)</option>
+          <option value="onyx">Onyx (Masculino grave)</option>
+          <option value="nova">Nova (Femenino energético)</option>
+          <option value="shimmer">Shimmer (Femenino profesional)</option>
+        </select>
+      </div>
+
+      <div class="col-md-6 d-flex align-items-end">
+        <button class="btn btn-warning w-100 fw-bold py-2" 
+                [disabled]="cargando || !textoUsuario" 
+                (click)="convertirTexto()">
+          @if (cargando) {
+            <span class="spinner-border spinner-border-sm me-2" role="status"></span> Procesando Audio...
+          } @else {
+            <i class="bi bi-play-circle-fill me-2"></i> Generar Archivo de Voz
+          }
+        </button>
+      </div>
+    </div>
+
+    @if (audioUrl) {
+      <div class="mt-4 p-3 bg-black rounded border border-secondary text-center animate-fade-in">
+        <p class="text-success small mb-2"><i class="bi bi-check-circle-fill me-1"></i> ¡Audio generado con éxito!</p>
+        <audio controls [src]="audioUrl" class="w-100 mt-1"></audio>
+      </div>
+    }
+
+    @if (errorMensaje) {
+      <div class="alert alert-danger mt-4 bg-danger text-white border-0" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorMensaje }}
+      </div>
+    }
+  </div>
+</div>

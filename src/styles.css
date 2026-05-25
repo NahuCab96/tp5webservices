@@ -1,7 +1,15 @@
-html, body, app-root {
-  background-color: #1a1d21 !important;
-  color: white;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
+/* Espaciado obligatorio para que el contenido no quede oculto detrás de la barra de navegación */
+.main-content {
+  margin-top: 50px !important;
+  padding-top: 40px !important;
+}
+
+/* Opcional: Una animación suave para cuando cambies de pestaña */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
